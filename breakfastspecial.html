@@ -1,0 +1,1101 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desi Beats Cafe</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* CSS Reset and Variables */
+        :root {
+            --primary-color: #8B4513;
+            --secondary-color: #D2B48C;
+            --accent-color: #A0522D;
+            --light-color: #F5F5DC;
+            --dark-color: #3E2723;
+            --text-color: #5D4037;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--light-color);
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Georgia', serif;
+            color: var(--dark-color);
+            margin-bottom: 1rem;
+        }
+
+        p {
+            margin-bottom: 1rem;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+        }
+
+        .btn:hover {
+            background-color: var(--accent-color);
+            transform: translateY(-3px);
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--primary-color);
+        }
+/* Go Up Button */
+  #goTopBtn {
+    display: none;
+     position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 50px;
+    height: 50px;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    display: none;
+    font-size: 22px;
+    transition: var(--transition);
+    text-decoration: none;
+    z-index: 1000;
+    
+    /* ✅ Center perfectly */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  @keyframes floatUp {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+  }
+  #goTopBtn:hover {
+  background-color: var(--accent-color);
+    transform: translateY(-4px) scale(1.1);
+     animation: floatUp 0.6s ease-in-out infinite;
+  }
+        /* Header Styles */
+        header {
+            background-color: white;
+            box-shadow: var(--shadow);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+.menu-item.hidden {
+    display: none;
+}
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-right: 10px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 30px;
+        }
+
+        nav ul li a {
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        nav ul li a:hover {
+            color: var(--primary-color);
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary-color);
+            transition: var(--transition);
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1554118811-1e0d58224f24?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            color: white;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            color: white;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        /* About Section */
+        .about {
+            background-color: white;
+        }
+
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-image {
+            flex: 1;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: var(--transition);
+        }
+
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Menu Section */
+        .menu {
+            background-color: var(--light-color);
+        }
+
+        .menu-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .menu-tab {
+            padding: 12px 24px;
+            background-color: white;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            margin: 0 10px 10px;
+            border-radius: 4px;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+        }
+
+        .menu-tab.active {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .menu-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .menu-item {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .menu-item:hover {
+            transform: translateY(-10px);
+             box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+        }
+
+        .menu-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+             display: block;
+        }
+
+        .menu-item-content {
+            padding: 20px;
+        }
+
+        .menu-item-title {
+            display: flex;
+            justify-content: space-between;
+           align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .menu-item-title h3 {
+              font-size: 1.4rem;
+            color: #8B4513;
+        }
+
+        .price {
+            color: var(--primary-color);
+            font-weight:  bold;
+             font-size: 1.2rem;
+        }
+   .menu-item p {
+            color: #666;
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+        
+        .menu-item-buttons {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 10px 15px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            text-align: center;
+            transition: all 0.3s ease;
+            flex: 1;
+        }
+        
+        .btn-whatsapp {
+            background-color: #25D366;
+            color: white;
+        }
+        
+        .btn-whatsapp:hover {
+            background-color: #128C7E;
+        }
+        
+        .btn-order {
+            background-color: #D2691E;
+            color: white;
+        }
+        
+        .btn-order:hover {
+            background-color: #8B4513;
+        }
+        /* Gallery Section */
+        .gallery {
+            background-color: white;
+        }
+
+        .gallery-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+        }
+
+        .gallery-item {
+            height: 250px;
+            overflow: hidden;
+            border-radius: 8px;
+            position: relative;
+            box-shadow: var(--shadow);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        /* Contact Section */
+        .contact {
+            background-color: var(--light-color);
+        }
+
+        .contact-container {
+            display: flex;
+            gap: 50px;
+        }
+
+        .contact-info, .contact-form {
+            flex: 1;
+        }
+
+        .contact-info-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 30px;
+        }
+
+        .contact-info-icon {
+            background-color: var(--primary-color);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+
+        .contact-form form {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-family: inherit;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 60px 0 30px;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .footer-logo i {
+            margin-right: 10px;
+        }
+
+        .footer-about p {
+            margin-bottom: 20px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .social-link:hover {
+            background-color: var(--primary-color);
+            transform: translateY(-5px);
+        }
+
+        .footer-links h3, .footer-newsletter h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-links h3::after, .footer-newsletter h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background-color: var(--primary-color);
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links ul li a {
+            transition: var(--transition);
+        }
+
+        .footer-links ul li a:hover {
+            color: var(--secondary-color);
+            padding-left: 5px;
+        }
+
+        .newsletter-form {
+            display: flex;
+            margin-top: 20px;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 4px 0 0 4px;
+        }
+
+        .newsletter-form button {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0 20px;
+            border-radius: 0 4px 4px 0;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .newsletter-form button:hover {
+            background-color: var(--accent-color);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .about-content, .contact-container {
+                flex-direction: column;
+            }
+            
+            .about-image {
+                margin-top: 30px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                padding: 15px 0;
+            }
+               .menu-items {
+                grid-template-columns: 1fr;
+            }
+            
+            .menu-item-buttons {
+                flex-direction: column;
+            }
+        }
+            nav ul {
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background-color: white;
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: var(--shadow);
+            }
+            
+            nav ul.active {
+                display: flex;
+            }
+            
+            nav ul li {
+                margin: 10px 0;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+        
+
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .menu-tabs {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .menu-tab {
+                width: 80%;
+                margin-bottom: 10px;
+            }
+            
+            .gallery-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+ 
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="#" class="logo">
+                <i class="fas fa-mug-hot"></i>
+                Desi Beats Cafe
+            </a>
+            <nav>
+                <ul id="nav-menu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="index.html">About</a></li>
+                    <li><a href="index.html">Menu</a></li>
+                    <li><a href="index.html">Gallery</a></li>
+                    <li><a href="index.html">Contact</a></li>
+                </ul>
+                <div class="mobile-menu-btn" id="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+ 
+ 
+ 
+ <!-- Breakfast Special items -->
+               <div class="menu-items">
+            <div class="menu-item" data-category="breakfast-special">
+                <img src="https://www.google.com/imgres?q=Plain%20Paratha&imgurl=https%3A%2F%2Floveincrediblerecipes.com%2Fwp-content%2Fuploads%2F2023%2F12%2Fplain-paratha-indian-flatbread-1200x1200-1.jpg&imgrefurl=https%3A%2F%2Floveincrediblerecipes.com%2Fplain-paratha%2F&docid=qUWf6kmfRfs7yM&tbnid=4QTeQDx1Sz9JDM&vet=12ahUKEwjAh4Lkr4WRAxUeRkEAHe3QMEkQM3oECBwQAA..i&w=1200&h=1200&hcb=2&ved=2ahUKEwjAh4Lkr4WRAxUeRkEAHe3QMEkQM3oECBwQAA" alt="Plain Paratha">
+                <div class="menu-item-content">
+                    <div class="menu-item-title">
+                        <h3>Plain Paratha <span class="most-liked-badge">#1 Most Liked</span></h3>
+                        <span class="price">Rs. 89.10</span>
+                    </div>
+                    <p>A plain paratha is a soft, layered, and flaky Pakistani flatbread made from whole wheat flour, water, salt, and oil or ghee, which is then cooked on a griddle until golden brown</p>
+                    <div class="menu-item-buttons">
+                        <a href="https://wa.me/1234567890" class="btn btn-whatsapp">Chat on WhatsApp</a>
+                        <a href="#" class="btn btn-order">Order Now</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="menu-item" data-category="breakfast-special">
+                <img src="https://www.google.com/imgres?q=Desi%20Ghee%20Paratha&imgurl=https%3A%2F%2Fi.ytimg.com%2Fvi%2F2qwK0A7Ne2I%2Fmaxresdefault.jpg&imgrefurl=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3D2qwK0A7Ne2I&docid=LhMkPD5-AP01rM&tbnid=tAnZ_jTd9FiscM&vet=12ahUKEwi9hv_sr4WRAxVMRUEAHSkjC_EQM3oECBwQAA..i&w=1280&h=720&hcb=2&ved=2ahUKEwi9hv_sr4WRAxVMRUEAHSkjC_EQM3oECBwQAA" alt="Desi Ghee Paratha">
+                <div class="menu-item-content">
+                    <div class="menu-item-title">
+                        <h3>Desi Ghee Paratha</h3>
+                        <span class="price">Rs. 162</span>
+                    </div>
+                    <p>Flaky, buttery flatbread, perfect for breakfast, often served with yogurt or pickles.</p>
+                    <div class="menu-item-buttons">
+                        <a href="https://wa.me/1234567890" class="btn btn-whatsapp">Chat on WhatsApp</a>
+                        <a href="#" class="btn btn-order">Order Now</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="menu-item" data-category="breakfast-special">
+                <img src="https://www.google.com/imgres?q=Aloo%20Paratha&imgurl=https%3A%2F%2Fi.ytimg.com%2Fvi%2F3rkXplTcAOA%2Fhq720.jpg%3Fsqp%3D-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD%26rs%3DAOn4CLA3BM4CTpDfbe7QkBOZ57UiSiu2uQ&imgrefurl=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3D3rkXplTcAOA&docid=5CUr0negK9mSjM&tbnid=baailabaz0mnoM&vet=12ahUKEwjytfP3r4WRAxXHV0EAHVKNIHUQM3oECBQQAA..i&w=686&h=386&hcb=2&ved=2ahUKEwjytfP3r4WRAxXHV0EAHVKNIHUQM3oECBQQAA" alt="Aloo Paratha">
+                <div class="menu-item-content">
+                    <div class="menu-item-title">
+                        <h3>Aloo Paratha <span class="popular-badge">Popular</span></h3>
+                        <span class="price">Rs. 180</span>
+                    </div>
+                    <p>Aloo paratha has a savory, satisfying flavor profile with a blend of earthy, spicy, and tangy notes. The texture is a delightful contrast of a crispy, golden-brown exterior and a soft, flavorful, starchy interior.</p>
+                    <div class="menu-item-buttons">
+                        <a href="https://wa.me/1234567890" class="btn btn-whatsapp">Chat on WhatsApp</a>
+                        <a href="#" class="btn btn-order">Order Now</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="menu-item" data-category="breakfast-special">
+                <img src="https://www.google.com/imgres?q=Aloo%20Cheese%20Paratha&imgurl=https%3A%2F%2Fwww.spicebangla.com%2Fwp-content%2Fuploads%2F2024%2F08%2FCheese-Paratha.webp&imgrefurl=https%3A%2F%2Fwww.spicebangla.com%2Fcheese-paratha%2F&docid=v8LSQBtz3FerpM&tbnid=Uo4FhENiw_fWnM&vet=12ahUKEwivoYiCsIWRAxVDWUEAHf_3FYkQM3oECBoQAA..i&w=1500&h=844&hcb=2&ved=2ahUKEwivoYiCsIWRAxVDWUEAHf_3FYkQM3oECBoQAA" alt="Aloo Cheese Paratha">
+                <div class="menu-item-content">
+                    <div class="menu-item-title">
+                        <h3>Aloo Cheese Paratha</h3>
+                        <span class="price">Rs. 207</span>
+                    </div>
+                    <p>Stuffed flatbread with spiced potatoes and melted cheese, served warm and delicious.</p>
+                    <div class="menu-item-buttons">
+                        <a href="https://wa.me/1234567890" class="btn btn-whatsapp">Chat on WhatsApp</a>
+                        <a href="#" class="btn btn-order">Order Now</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="menu-item" data-category="breakfast-special">
+                <img src="https://www.google.com/imgres?q=Achari%20Paratha&imgurl=https%3A%2F%2Fwww.cookwithmanali.com%2Fwp-content%2Fuploads%2F2017%2F05%2FOnion-Paratha-Recipe.jpg&imgrefurl=https%3A%2F%2Fwww.cookwithmanali.com%2Fachari-onion-paratha%2F&docid=2SsVO7Zbu0PACM&tbnid=JDGKxfa7xG2dIM&vet=12ahUKEwj6ncGMsIWRAxWaVUEAHULCL5IQM3oECBsQAA..i&w=660&h=1000&hcb=2&ved=2ahUKEwj6ncGMsIWRAxWaVUEAHULCL5IQM3oECBsQAA" alt="Achari Paratha">
+                <div class="menu-item-content">
+                    <div class="menu-item-title">
+                        <h3>Achari Paratha</h3>
+                        <span class="price">Rs. 225</span>
+                    </div>
+                    <p>Spiced flatbread stuffed with tangy pickles, served warm and perfect for breakfast.</p>
+                    <div class="menu-item-buttons">
+                        <a href="https://wa.me/1234567890" class="btn btn-whatsapp">Chat on WhatsApp</a>
+                        <a href="#" class="btn btn-order">Order Now</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="menu-item" data-category="breakfast-special">
+                <img src="https://www.google.com/imgres?q=Omelette%20Paratha&imgurl=https%3A%2F%2Fwww.indianhealthyrecipes.com%2Fwp-content%2Fuploads%2F2024%2F06%2Fegg-paratha-anda-paratha.jpg&imgrefurl=https%3A%2F%2Fwww.indianhealthyrecipes.com%2Fegg-paratha-recipe-anda-paratha%2F&docid=C1LvAmqbyfRGPM&tbnid=A8Kt-6fSN7c_XM&vet=12ahUKEwimp_KXsIWRAxWmSEEAHfJfMm4QM3oECBkQAA..i&w=1200&h=1200&hcb=2&ved=2ahUKEwimp_KXsIWRAxWmSEEAHfJfMm4QM3oECBkQAA" alt="Omelette Paratha">
+                <div class="menu-item-content">
+                    <div class="menu-item-title">
+                        <h3>Omelette Paratha</h3>
+                        <span class="price">Rs. 225</span>
+                    </div>
+                    <p>paratha dough (flour, water, salt, and oil) and a seasoned omelette filling (eggs, onions, green chilies, tomatoes, and spices like salt, pepper, and red chili powder)</p>
+                    <div class="menu-item-buttons">
+                        <a href="https://wa.me/1234567890" class="btn btn-whatsapp">Chat on WhatsApp</a>
+                        <a href="#" class="btn btn-order">Order Now</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="menu-item" data-category="breakfast-special">
+                <img src="https://www.google.com/imgres?q=Cheese%20Omelette%20Paratha&imgurl=https%3A%2F%2Fi.ytimg.com%2Fvi%2FwTdUottN5Ug%2Fhq720.jpg%3Fsqp%3D-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD%26rs%3DAOn4CLDqKDFKck1ts5yS_0eRRACBOaDuxA&imgrefurl=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DwTdUottN5Ug&docid=aqL8CR01q_8hYM&tbnid=__y5UU0sOLQyNM&vet=12ahUKEwiWvuWisIWRAxXkd0EAHcZVKJMQM3oECBUQAA..i&w=686&h=386&hcb=2&ved=2ahUKEwiWvuWisIWRAxXkd0EAHcZVKJMQM3oECBUQAA" alt="Cheese Omelette Paratha">
+                <div class="menu-item-content">
+                    <div class="menu-item-title">
+                        <h3>Cheese Omelette Paratha</h3>
+                        <span class="price">Rs. 270</span>
+                    </div>
+                    <p>Flaky flatbread stuffed with a fluffy cheese-filled omelette, perfect for a hearty breakfast.</p>
+                    <div class="menu-item-buttons">
+                        <a href="https://wa.me/1234567890" class="btn btn-whatsapp">Chat on WhatsApp</a>
+                        <a href="#" class="btn btn-order">Order Now</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="menu-item" data-category="breakfast-special">
+                <img src="https://www.google.com/imgres?q=Chicken%20Paratha&imgurl=https%3A%2F%2Fwww.licious.in%2Fblog%2Fwp-content%2Fuploads%2F2020%2F04%2Fshutterstock_83591092-600x381.jpg&imgrefurl=https%3A%2F%2Fwww.licious.in%2Fblog%2Frecipe%2Fkeema-paratha%3Fsrsltid%3DAfmBOopbgHhDjAbkcH498fw02ho_-T5WRwDQaQ6nhBOjJK2QWQj6h2YK&docid=X5_e-Tjf2ChgkM&tbnid=tu-wbfv2T4Sz8M&vet=12ahUKEwjFiPessIWRAxUMSUEAHUuaKdkQM3oECBsQAA..i&w=600&h=381&hcb=2&ved=2ahUKEwjFiPessIWRAxUMSUEAHUuaKdkQM3oECBsQAA" alt="Chicken Paratha">
+                <div class="menu-item-content">
+                    <div class="menu-item-title">
+                        <h3>Chicken Paratha</h3>
+                        <span class="price">Rs. 225</span>
+                    </div>
+                    <p>Flaky, shallow-fried flatbread (paratha) stuffed with spiced minced chicken (keema) or small pieces of marinated chicken</p>
+                    <div class="menu-item-buttons">
+                        <a href="https://wa.me/1234567890" class="btn btn-whatsapp">Chat on WhatsApp</a>
+                        <a href="#" class="btn btn-order">Order Now</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="menu-item" data-category="breakfast-special">
+                <img src="https://www.google.com/imgres?q=Chicken%20Cheese%20Paratha%22&imgurl=https%3A%2F%2Fi.ytimg.com%2Fvi%2FKy2RSujZapk%2Fhq720.jpg%3Fsqp%3D-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD%26rs%3DAOn4CLBR48ndcGgJ0Ml7kV4bP24L8xwPGA&imgrefurl=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DKy2RSujZapk&docid=pBHF_Hmjz6fW6M&tbnid=N1eyA8cGCfhKqM&vet=12ahUKEwjkl-21sIWRAxVgT0EAHQVxJ7wQM3oECBoQAA..i&w=686&h=386&hcb=2&ved=2ahUKEwjkl-21sIWRAxVgT0EAHQVxJ7wQM3oECBoQAA" alt="Chicken Cheese Paratha">
+                <div class="menu-item-content">
+                    <div class="menu-item-title">
+                        <h3>Chicken Cheese Paratha</h3>
+                        <span class="price">Rs. 270</span>
+                    </div>
+                    <p>Flaky bread stuffed with savory chicken and melted cheese, perfect for a hearty breakfast.</p>
+                    <div class="menu-item-buttons">
+                        <a href="https://wa.me/1234567890" class="btn btn-whatsapp">Chat on WhatsApp</a>
+                        <a href="#" class="btn btn-order">Order Now</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="menu-item" data-category="breakfast-special">
+                <img src="https://www.google.com/imgres?q=Lahori%20Channay&imgurl=https%3A%2F%2Fi0.wp.com%2Fitstastybygohar.com%2Fwp-content%2Fuploads%2F2025%2F03%2Fimg_7605-1.jpg%3Ffit%3D2000%252C1808%26ssl%3D1&imgrefurl=https%3A%2F%2Fitstastybygohar.com%2Flahori-chikar-cholay%2F&docid=fhnxBEbAXNWUCM&tbnid=cx5S43aSg2rVBM&vet=12ahUKEwijvuy-sIWRAxVwQ0EAHae2JlYQM3oECBkQAA..i&w=2000&h=1808&hcb=2&ved=2ahUKEwijvuy-sIWRAxVwQ0EAHae2JlYQM3oECBkQAA" alt="Lahori Channay">
+                <div class="menu-item-content">
+                    <div class="menu-item-title">
+                        <h3>Lahori Channay</h3>
+                        <span class="price">Rs. 162</span>
+                    </div>
+                    <p>Lahori chana ingredients include chickpeas, onions, and a base of ginger-garlic paste, as well as spices like red chili powder, coriander, cumin, turmeric, and garam masala</p>
+                    <div class="menu-item-buttons">
+                        <a href="https://wa.me/1234567890" class="btn btn-whatsapp">Chat on WhatsApp</a>
+                        <a href="#" class="btn btn-order">Order Now</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="menu-item" data-category="breakfast-special">
+                <img src="https://www.google.com/imgres?q=Chicken%20Channay&imgurl=https%3A%2F%2Fi.ytimg.com%2Fvi%2FYvqXNJss9gE%2Fhq720.jpg%3Fsqp%3D-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD%26rs%3DAOn4CLAUOVRBM_0fFMTlzqsnan5UHDclSw&imgrefurl=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DYvqXNJss9gE&docid=bW7FeoJWF8M8gM&tbnid=5if_mxq5llKUVM&vet=12ahUKEwjwh_rNsIWRAxUFTkEAHdaCCEUQM3oECBYQAA..i&w=686&h=386&hcb=2&ved=2ahUKEwjwh_rNsIWRAxUFTkEAHdaCCEUQM3oECBYQAA" alt="Chicken Channay">
+                <div class="menu-item-content">
+                    <div class="menu-item-title">
+                        <h3>Chicken Channay <span class="popular-badge">Popular</span></h3>
+                        <span class="price">Rs. 225</span>
+                    </div>
+                    <p>chicken and chickpeas, with a base of oil or ghee, onions, and ginger-garlic paste</p>
+                    <div class="menu-item-buttons">
+                        <a href="https://wa.me/1234567890" class="btn btn-whatsapp">Chat on WhatsApp</a>
+                        <a href="#" class="btn btn-order">Order Now</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="menu-item" data-category="breakfast-special">
+                <img src="https://www.google.com/imgres?q=Omelette&imgurl=https%3A%2F%2Feasyhealthyrecipes.com%2Fwp-content%2Fuploads%2F2022%2F08%2FMexican-Omelette-REV-3.jpg&imgrefurl=https%3A%2F%2Feasyhealthyrecipes.com%2Fmexican-omelette%2F&docid=7ACxmZQ0a7mjFM&tbnid=08K2dTvX14aI5M&vet=12ahUKEwiSus7XsIWRAxVGV0EAHf6kOKgQM3oECB8QAA..i&w=1200&h=1800&hcb=2&ved=2ahUKEwiSus7XsIWRAxVGV0EAHf6kOKgQM3oECB8QAA" alt="Omelette">
+                <div class="menu-item-content">
+                    <div class="menu-item-title">
+                        <h3>Omelette <span class="popular-badge">Popular</span></h3>
+                        <span class="price">Rs. 108</span>
+                    </div>
+                    <p>An omelette is a dish made of beaten eggs cooked in a pan, often filled with ingredients like cheese, vegetables, or meat, and then folded in half</p>
+                    <div class="menu-item-buttons">
+                        <a href="https://wa.me/1234567890" class="btn btn-whatsapp">Chat on WhatsApp</a>
+                        <a href="#" class="btn btn-order">Order Now</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="menu-item" data-category="breakfast-special">
+                <img src="https://www.google.com/imgres?q=Cheese%20Omelette&imgurl=https%3A%2F%2Fwww.seriouseats.com%2Fthmb%2FxXRPcwsIxOrskKcj_7KZAHkSWlg%3D%2F1500x0%2Ffilters%3Ano_upscale()%3Amax_bytes(150000)%3Astrip_icc()%2F__opt__aboutcom__coeus__resources__content_migration__serious_eats__seriouseats.com__recipes__images__2016__04__20160323-french-omelet-vicky-wasik--31-d2675fbb85364278b3fb8cd092c81882.jpg&imgrefurl=https%3A%2F%2Fwww.seriouseats.com%2Ffrench-omelette-cheese-recipe&docid=RK7HIFXaTzaYYM&tbnid=8NBEOTn6pssq2M&vet=12ahUKEwjQrYThsIWRAxVETkEAHYPaEncQM3oECB0QAA..i&w=1500&h=1125&hcb=2&ved=2ahUKEwjQrYThsIWRAxVETkEAHYPaEncQM3oECB0QAA" alt="Cheese Omelette">
+                <div class="menu-item-content">
+                    <div class="menu-item-title">
+                        <h3>Cheese Omelette</h3>
+                        <span class="price">Rs. 162</span>
+                    </div>
+                    <p>A cheese omelette is a cooked egg dish, typically folded in half, with melted cheese inside</p>
+                    <div class="menu-item-buttons">
+                        <a href="https://wa.me/1234567890" class="btn btn-whatsapp">Chat on WhatsApp</a>
+                        <a href="#" class="btn btn-order">Order Now</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="menu-item" data-category="breakfast-special">
+                <img src="https://www.google.com/imgres?q=Half%20Fry%20Egg&imgurl=https%3A%2F%2Fwww.licious.in%2Fblog%2Fwp-content%2Fuploads%2F2021%2F09%2Fshutterstock_1054843277-750x750.jpg&imgrefurl=https%3A%2F%2Fwww.licious.in%2Fblog%2Frecipe%2Fegg-half-fry-recipe%3Fsrsltid%3DAfmBOoriag2sRBLXZKuAce54nx_3GpoaW4PFexDDgDBEgf4F1hmgdNI-&docid=HAmkKrNQAvgIiM&tbnid=EO1m8j27XpQUMM&vet=12ahUKEwi1xL_qsIWRAxUYQkEAHc29O34QM3oECBcQAA..i&w=750&h=750&hcb=2&ved=2ahUKEwi1xL_qsIWRAxUYQkEAHc29O34QM3oECBcQAA" alt="Half Fry Egg">
+                <div class="menu-item-content">
+                    <div class="menu-item-title">
+                        <h3>Half Fry Egg</h3>
+                        <span class="price">Rs. 89.10</span>
+                    </div>
+                    <p>Fried egg cooked sunny-side up, served with a sprinkle of salt and pepper.</p>
+                    <div class="menu-item-buttons">
+                        <a href="https://wa.me/1234567890" class="btn btn-whatsapp">Chat on WhatsApp</a>
+                        <a href="#" class="btn btn-order">Order Now</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="menu-item" data-category="breakfast-special">
+                <img src="https://www.google.com/imgres?q=Full%20Fry%20Egg&imgurl=https%3A%2F%2Fwhiskandknife.wordpress.com%2Fwp-content%2Fuploads%2F2013%2F03%2Fdscf0056.jpg&imgrefurl=https%3A%2F%2Fwhiskandknife.wordpress.com%2F2013%2F03%2F16%2Ffried-eggs%2F&docid=gNKOxmEkdJMaoM&tbnid=HyRY98DLzdBLyM&vet=12ahUKEwjflpb0sIWRAxXrYEEAHfrgHM8QM3oECB8QAA..i&w=3456&h=2026&hcb=2&ved=2ahUKEwjflpb0sIWRAxXrYEEAHfrgHM8QM3oECB8QAA" alt="Full Fry Egg">
+                <div class="menu-item-content">
+                    <div class="menu-item-title">
+                        <h3>Full Fry Egg</h3>
+                        <span class="price">Rs. 89.10</span>
+                    </div>
+                    <p>A "full fry egg" (or "fried egg") requires just a few ingredients: an egg, a fat like oil or butter, and seasonings such as salt and pepper</p>
+                    <div class="menu-item-buttons">
+                        <a href="https://wa.me/1234567890" class="btn btn-whatsapp">Chat on WhatsApp</a>
+                        <a href="#" class="btn btn-order">Order Now</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="menu-item" data-category="breakfast-special">
+                <img src="https://www.google.com/imgres?q=Sweet%20Egg&imgurl=https%3A%2F%2Fkitchenflavours.net%2Fwp-content%2Fuploads%2F2009%2F07%2Fsweet-eggs.jpg&imgrefurl=https%3A%2F%2Fkitchenflavours.net%2Fsweet-scrambled-eggs%2F&docid=unGpBa4xCSm1bM&tbnid=rXTlaJPHj6FVeM&vet=12ahUKEwjxxrz9sIWRAxXNd0EAHavAE9YQM3oECBYQAA..i&w=666&h=999&hcb=2&ved=2ahUKEwjxxrz9sIWRAxXNd0EAHavAE9YQM3oECBYQAA" alt="Sweet Egg">
+                <div class="menu-item-content">
+                    <div class="menu-item-title">
+                        <h3>Sweet Egg</h3>
+                        <span class="price">Rs. 90</span>
+                    </div>
+                    <p>A "sweet egg" is not a specific type of naturally sweet egg, but rather refers to various dishes where eggs are prepared with added sweeteners or incorporated into desserts</p>
+                    <div class="menu-item-buttons">
+                        <a href="https://wa.me/1234567890" class="btn btn-whatsapp">Chat on WhatsApp</a>
+                        <a href="#" class="btn btn-order">Order Now</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="menu-item" data-category="breakfast-special">
+                <img src="https://www.google.com/imgres?q=Scramble%20Eggs&imgurl=https%3A%2F%2Fwww.allrecipes.com%2Fthmb%2F0VXMwCY9RVNrNvWcF_9v0iZpNqA%3D%2F1500x0%2Ffilters%3Ano_upscale()%3Amax_bytes(150000)%3Astrip_icc()%2FJF_241160_CreamyCottageCheeseScrambled_4x3_12902-619d00dc88594ea9b8ed884a108db16d.jpg&imgrefurl=https%3A%2F%2Fwww.allrecipes.com%2Frecipe%2F241160%2Fcreamy-cottage-cheese-scrambled-eggs%2F&docid=ymHBBcKkCGHAoM&tbnid=qmRm5405ueL5WM&vet=12ahUKEwjV5PyHsYWRAxUJVEEAHTOYHZ4QM3oECBoQAA..i&w=1500&h=1125&hcb=2&ved=2ahUKEwjV5PyHsYWRAxUJVEEAHTOYHZ4QM3oECBoQAA" alt="Scramble Eggs">
+                <div class="menu-item-content">
+                    <div class="menu-item-title">
+                        <h3>Scramble Eggs</h3>
+                        <span class="price">Rs. 126</span>
+                    </div>
+                    <p>Scrambled eggs are cooked in a pan while stirring. The result is a soft, fluffy, and often yellow dish with a mild, savory flavor. The constant stirring breaks the cooked eggs into small "curds" and prevents them from forming a single solid mass</p>
+                    <div class="menu-item-buttons">
+                        <a href="https://wa.me/1234567890" class="btn btn-whatsapp">Chat on WhatsApp</a>
+                        <a href="#" class="btn btn-order">Order Now</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="menu-item" data-category="breakfast-special">
+                <img src="https://www.google.com/imgres?q=Boiled%20Egg&imgurl=https%3A%2F%2Faducksoven.com%2Fwp-content%2Fuploads%2F2023%2F04%2Fsoft-boiled-sous-vide-egg-1-4-500x500.jpg&imgrefurl=https%3A%2F%2Faducksoven.com%2Frecipes%2F10-minute-sous-vide-soft-boiled-eggs%2F&docid=qEZnbeU8q96AyM&tbnid=4IDF46A0C5KPxM&vet=12ahUKEwimmO6PsYWRAxWaQEEAHRUtCSUQM3oECBIQAA..i&w=500&h=500&hcb=2&ved=2ahUKEwimmO6PsYWRAxWaQEEAHRUtCSUQM3oECBIQAA" alt="Boiled Egg">
+                <div class="menu-item-content">
+                    <div class="menu-item-title">
+                        <h3>Boiled Egg</h3>
+                        <span class="price">Rs. 89.10</span>
+                    </div>
+                    <p>Soft, creamy egg served warm, perfect for a hearty breakfast or snack.</p>
+                    <div class="menu-item-buttons">
+                        <a href="https://wa.me/1234567890" class="btn btn-whatsapp">Chat on WhatsApp</a>
+                        <a href="#" class="btn btn-order">Order Now</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="menu-item" data-category="breakfast-special">
+                <img src="https://www.google.com/imgres?q=Achari%20Cheese%20Paratha&imgurl=https%3A%2F%2Fwww.foodfusion.com%2Fwp-content%2Fuploads%2F2020%2F04%2FStorable-pizza-paratha-Recipe-by-Food-fusion-2.jpg&imgrefurl=https%3A%2F%2Fwww.foodfusion.com%2Frecipe%2Fachari-pizza-paratha%2F&docid=wGl3LKHYHDoLpM&tbnid=vjrdA9IlptoWxM&vet=12ahUKEwirytGZsYWRAxUxW0EAHRkhEYAQM3oECBkQAA..i&w=1024&h=669&hcb=2&ved=2ahUKEwirytGZsYWRAxUxW0EAHRkhEYAQM3oECBkQAA" alt="Achari Cheese Paratha">
+                <div class="menu-item-content">
+                    <div class="menu-item-title">
+                        <h3>Achari Cheese Paratha</h3>
+                        <span class="price">Rs. 225</span>
+                    </div>
+                    <p>Spiced flatbread stuffed with cheese, served warm and perfect for a hearty breakfast.</p>
+                    <div class="menu-item-buttons">
+                        <a href="https://wa.me/1234567890" class="btn btn-whatsapp">Chat on WhatsApp</a>
+                        <a href="#" class="btn btn-order">Order Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+          <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-about">
+                    <div class="footer-logo">
+                        <i class="fas fa-mug-hot"></i>
+                        Desi Beats Cafe
+                    </div>
+                    <p>Your neighborhood café serving quality coffee, delicious food, and warm hospitality since 2010.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                       
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h3 style="color: white;">Quick Links</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#menu">Menu</a></li>
+                        <li><a href="#gallery">Gallery</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-newsletter">
+                    <h3 style="color:white ;">Newsletter</h3>
+                    <p>Subscribe to our newsletter for updates and special offers.</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Your email address" required>
+                        <button type="submit"><i class="fas fa-paper-plane"></i></button>
+                    </form>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 Desi Beats Café. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+      <script>
+       // Mobile Menu Toggle
+const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+const navMenu = document.getElementById('nav-menu');
+
+if (mobileMenuBtn && navMenu) {
+    mobileMenuBtn.addEventListener('click', () => {
+        navMenu.classList.toggle('active');
+    });
+}
+
+
+
+// Form Submission
+const contactForm = document.getElementById('contactForm');
+
+if (contactForm) {
+    contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        alert('Thank you for your message! We will get back to you soon.');
+        contactForm.reset();
+    });
+}
+
+// Newsletter Form Submission
+const newsletterForm = document.querySelector('.newsletter-form');
+
+if (newsletterForm) {
+    newsletterForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        alert('Thank you for subscribing to our newsletter!');
+        newsletterForm.reset();
+    });
+}
+
+// Smooth Scrolling for Navigation Links
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        
+        const targetId = this.getAttribute('href');
+        if(targetId === '#') return;
+        
+        const targetElement = document.querySelector(targetId);
+        if(targetElement) {
+            window.scrollTo({
+                top: targetElement.offsetTop - 80,
+                behavior: 'smooth'
+            });
+            
+            // Close mobile menu if open
+            if (navMenu) {
+                navMenu.classList.remove('active');
+            }
+        }
+    });
+});
+
+// Go to Top Button
+const goTopBtn = document.getElementById("goTopBtn");
+
+if (goTopBtn) {
+    // Hide it immediately when DOM is ready
+    document.addEventListener("DOMContentLoaded", () => {
+        goTopBtn.style.display = "none";
+    });
+
+    window.addEventListener("scroll", () => {
+        goTopBtn.style.display = window.scrollY > 400 ? "flex" : "none";
+    });
+
+    goTopBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+}
+  
+    </script>
+</body>
+</html>

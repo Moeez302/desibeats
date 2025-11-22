@@ -1,0 +1,982 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desi Beats Cafe</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* CSS Reset and Variables */
+        :root {
+            --primary-color: #8B4513;
+            --secondary-color: #D2B48C;
+            --accent-color: #A0522D;
+            --light-color: #F5F5DC;
+            --dark-color: #3E2723;
+            --text-color: #5D4037;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--light-color);
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Georgia', serif;
+            color: var(--dark-color);
+            margin-bottom: 1rem;
+        }
+
+        p {
+            margin-bottom: 1rem;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+        }
+
+        .btn:hover {
+            background-color: var(--accent-color);
+            transform: translateY(-3px);
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--primary-color);
+        }
+/* Go Up Button */
+  #goTopBtn {
+    display: none;
+     position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 50px;
+    height: 50px;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    display: none;
+    font-size: 22px;
+    transition: var(--transition);
+    text-decoration: none;
+    z-index: 1000;
+    
+    /* ✅ Center perfectly */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  @keyframes floatUp {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+  }
+  #goTopBtn:hover {
+  background-color: var(--accent-color);
+    transform: translateY(-4px) scale(1.1);
+     animation: floatUp 0.6s ease-in-out infinite;
+  }
+        /* Header Styles */
+        header {
+            background-color: white;
+            box-shadow: var(--shadow);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+.menu-item.hidden {
+    display: none;
+}
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-right: 10px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 30px;
+        }
+
+        nav ul li a {
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        nav ul li a:hover {
+            color: var(--primary-color);
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary-color);
+            transition: var(--transition);
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1554118811-1e0d58224f24?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            color: white;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            color: white;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        /* About Section */
+        .about {
+            background-color: white;
+        }
+
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-image {
+            flex: 1;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: var(--transition);
+        }
+
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Menu Section */
+        .menu {
+            background-color: var(--light-color);
+        }
+
+        .menu-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .menu-tab {
+            padding: 12px 24px;
+            background-color: white;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            margin: 0 10px 10px;
+            border-radius: 4px;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+        }
+
+        .menu-tab.active {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .menu-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .menu-item {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .menu-item:hover {
+            transform: translateY(-10px);
+             box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+        }
+
+        .menu-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+             display: block;
+        }
+
+        .menu-item-content {
+            padding: 20px;
+        }
+
+        .menu-item-title {
+            display: flex;
+            justify-content: space-between;
+           align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .menu-item-title h3 {
+              font-size: 1.4rem;
+            color: #8B4513;
+        }
+
+        .price {
+            color: var(--primary-color);
+            font-weight:  bold;
+             font-size: 1.2rem;
+        }
+   .menu-item p {
+            color: #666;
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+        
+        .menu-item-buttons {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 10px 15px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            text-align: center;
+            transition: all 0.3s ease;
+            flex: 1;
+        }
+        
+        .btn-whatsapp {
+            background-color: #25D366;
+            color: white;
+        }
+        
+        .btn-whatsapp:hover {
+            background-color: #128C7E;
+        }
+        
+        .btn-order {
+            background-color: #D2691E;
+            color: white;
+        }
+        
+        .btn-order:hover {
+            background-color: #8B4513;
+        }
+        /* Gallery Section */
+        .gallery {
+            background-color: white;
+        }
+
+        .gallery-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+        }
+
+        .gallery-item {
+            height: 250px;
+            overflow: hidden;
+            border-radius: 8px;
+            position: relative;
+            box-shadow: var(--shadow);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        /* Contact Section */
+        .contact {
+            background-color: var(--light-color);
+        }
+
+        .contact-container {
+            display: flex;
+            gap: 50px;
+        }
+
+        .contact-info, .contact-form {
+            flex: 1;
+        }
+
+        .contact-info-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 30px;
+        }
+
+        .contact-info-icon {
+            background-color: var(--primary-color);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+
+        .contact-form form {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-family: inherit;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 60px 0 30px;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .footer-logo i {
+            margin-right: 10px;
+        }
+
+        .footer-about p {
+            margin-bottom: 20px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .social-link:hover {
+            background-color: var(--primary-color);
+            transform: translateY(-5px);
+        }
+
+        .footer-links h3, .footer-newsletter h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-links h3::after, .footer-newsletter h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background-color: var(--primary-color);
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links ul li a {
+            transition: var(--transition);
+        }
+
+        .footer-links ul li a:hover {
+            color: var(--secondary-color);
+            padding-left: 5px;
+        }
+
+        .newsletter-form {
+            display: flex;
+            margin-top: 20px;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 4px 0 0 4px;
+        }
+
+        .newsletter-form button {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0 20px;
+            border-radius: 0 4px 4px 0;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .newsletter-form button:hover {
+            background-color: var(--accent-color);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .about-content, .contact-container {
+                flex-direction: column;
+            }
+            
+            .about-image {
+                margin-top: 30px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                padding: 15px 0;
+            }
+               .menu-items {
+                grid-template-columns: 1fr;
+            }
+            
+            .menu-item-buttons {
+                flex-direction: column;
+            }
+        }
+            nav ul {
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background-color: white;
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: var(--shadow);
+            }
+            
+            nav ul.active {
+                display: flex;
+            }
+            
+            nav ul li {
+                margin: 10px 0;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+        
+
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .menu-tabs {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .menu-tab {
+                width: 80%;
+                margin-bottom: 10px;
+            }
+            
+            .gallery-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="#" class="logo">
+                <i class="fas fa-mug-hot"></i>
+                Desi Beats Cafe
+            </a>
+            <nav>
+                <ul id="nav-menu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="index.html">About</a></li>
+                    <li><a href="index.html">Menu</a></li>
+                    <li><a href="index.html">Gallery</a></li>
+                    <li><a href="index.html">Contact</a></li>
+                </ul>
+                <div class="mobile-menu-btn" id="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+ 
+ 
+ <div class="menu-items" id="menu-items">
+            <!-- Breakfast Deals items -->
+                   <div class="menu-items">
+            <div class="menu-item" data-category="breakfast-deals">
+                <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBxITEhUSExMVFRUXFxUWFhUXFxUVFxUVFRUWFxUVFRcYHSggGBolHRUVITEhJSkrLi4uFx8zODMtNygtLisBCgoKDg0OGBAQGi0mHx8tLS0vLS0tKy8vNS0tLS0tLS0rLS0rKzAtLS0rLS0rLS0tLS0tNS0tLS0tLS0tLS0tLf/AABEIALcBEwMBIgACEQEDEQH/xAAcAAABBQEBAQAAAAAAAAAAAAAEAAECAwUGBwj/xAA9EAABAwIDBQQJAgQGAwAAAAABAAIRAwQSITEFQVFhcQYTgZEUIjJSobHB0fBCYiMzcpIVFoKisvEHY+H/xAAZAQEBAQEBAQAAAAAAAAAAAAAAAQIEAwX/xAApEQEAAgICAQIFBAMAAAAAAAAAAQIDERIhMQRRE0FhkbEiMkJxgdHw/9oADAMBAAIRAxEAPwAiiERhTMYrgxGkNyg0Kx+RhRb0QIFTCrwqwFEIpYU+FPgPFA0cEzqQ1KsY1M9FQASwqbWwEggbulW9itJKbAgHhMWogMUXNQUQo4UQWqp5GiCkhM5quDFFzEAxO5KFYKRUu7KAd7clSWwjXsVT2oAagQtRi0XhDVKRQZtRsIWqFpV2IKsxBnVckO5iMq0lU+mgGcxUubwV5aU+GEAFVqEqo+4zQNRiCoOTpiEkHugpqZThIEFBSTnonDVclCIrwqZIhJIMQRaEoU4CSCLgmawqakUUxTYEbQ2c9wxuIYz3nZA9BqfBSLrdnvVD/Y3yGfxUm0R5IiZ8AYSciztUD2aVNv8ApxHzdKh/jlTcQOjWj6LHxat/DkKQoOCPbtuodcJ6saformX1N3t0WdWyw/BIy1lJpLGKfuhwW8dmU6n8p8H3H/Rw+qyq9s5ji14LTwP04rcTtkK1h3pOarpVRCopjNOneFCYQReqXhWmVANU2KHMVVRqvcN6rcqM+uEHUbyR1UmUNWIQBvYhKwRVUoZ4KAKpTUXtRFVsIYvKAerSlDvpBFPqKh7EAxZySUikg9sarApYVJBEsKTmFWCUsKIpwpFX4Eu7CKHFNLu0SGLQp7GrkT3Z8YHwJQZTKcLSpUW0mCrUAc538th0j33DfyCs/wAIrSJpuiRO/LwQ3autFZwOQaABwAhYvbjG1rG50z729c84nun83LHvtr0qftPAPDU+QWHtTatWqcNKWt979TunAIO22ITm7/75rhtk27K42jV7VM/SxzvJo+OaFPaF50p/7nfQI2hsdo3Iynswe6vObvWMbLpbbfvYP7j9WrVstrne13hDv+KuZsr9vwUjsyN0FTnpfhxLc2betdEEHoulp0m12d2/X9Dt7T9uS4i1pwROvvDJw68R1XWbDrHEGnXKCNCJ1XThzd6lzZsOo3DnrimWuLSMwSD4KorU2wC6s94acJcYMGDGWvgs15812ORQ9qgiHAKvCiqSoOKIe1VOChoPUahqiOc3JBvaqBKqEqsR9VqGezggAq0whqrYR9VvJCVGqgGodUJVK0nUxCGqUkGa9xSJV9WmFGEApakie6SQe1YUkyeEEkklJBEBSDU6QKB6dwKZ7yJw+sBxI0+K0qfaG4gOLKcHmVkVhII4gjzRWzqZq0mhsYhuOUrM+RqN7SvAl1MHo77hZe37H0ymMB/iADG3fUp6+r+5KpZ1AcJY4E7oKFquIYxwMENGY4jL6KWrFo1K1txncMC02I4uMtw5793KFtUdjtGufwVzdvA5VmB/7x6r/E6HxRdK+t3ezVw8ngj4iQuW2DX1dcZ9/QMzZ7BuVrbcIxrAfZfTd0qM+pTmieLf72fdZ4T7Lzj3DCkndTG9Wvcwe1Vpj/WD/wAZQ1Xalu39Tnng0YR5u+ycJk+JHub0EEw0ZncM1ZcXLaDcLSHViCBGYph2ue93yWddbde4FrAKbT7upHN2qzGOzHVarjivfzYtkm3Xyd/YtIpsAO4KdWg13tMa7qB81dat9Rv9I+SsLV1OVj19hUXaAsPIyPIrLu+ztUZsIeBuGR8iuqeQ0EkgAakrn9q7XJOFkhu8+99gvPLmrjjcvTHitedQxW2b3AmNOJQNRpnRHXFzicaYkRB1jEOE8FC4qy2AII0iZ6dFwx66++4dk+krrqWc8QqXLRoVWOHrD1hkRvn7Ki9tw0Bw0Oq6cfq62nUxp439NasbhnVWoV6McxC1mQutzaCvag3NRdQoaoqaDOYqKo4K+oM0OWxqiA30zOam4ADNSr5IYk6ouk0lVjSQ09nlOwJmOyTl/BEScUi9VNKsCCUqBfyTkJIGlPZ2NYvJou5kHQeO5To0i9wa0SSYC6CkW0xgbu1PvHj0WbaAA25cUhFSkesSPMLKdLqQO4Ejpv8AquwoVAUFty3AaCABMzAjgpA4K5CAeVu3lsJWZVoBSzVQWIpu9KsrtyQhK85ekCW1CrmvQLXK9hUiFFh6ttzL28yPmhA+FCntBgqMbI9ofNVHr1D2W/0j5Km+vWUmlzz0G8ngAueve19NsMoxVcAJcD6gngf1HLcubvrjvHYqjiXGZjQERly1CzkzRWNQY8Mz58N682ma5gnC3UME59SNSs25h0NbDZIgRG7is2ve4GYm9Nc55pU7g1GjFznLKRw+a4Lfqnt3V/THSNncsrAEEy1xaZkEcSRrHNE03RrIdnkSJcA4iRG4rGs6rXSWg942TrMtJlzmn+mJBy0RlzdyxjqYDnNJEv8AcxbuMrymsfJ6xYfUtXPa6o0y+ZDQAAG+78eehVlvXFWmWnXhzVFrVeamMEhgbGCciZ3Ie0vGiq9gBB9rPUSMxlz+azokJWeRvjlv1VL3rXsHte6ox7RriByzB4cI+qG2zYimJbMbwd3ivq4/UxMRycF8ExP6WPUfvhB1Tnor6g5qh41XU5w9R8eCpqO1Mq6o0RkgoMqoaqcs0O8CFdVA8QqHgoockJ05ISQex4lJpKg1WBvFGUmBWBVBTBRE5SlQDuKkCitfY9HC11Q6n1W9P1H5DzVz2q+kyKdMftB8XZ/VNCxKJWphT2kcTByKqhNWqZQp4Vz95SWVXprfvGrKrsUlqrIrU1nVGwtms1Y9+6F5zL2qHdUAVFXaLW6lZW0r0jRYzrd7zL5j3RPxhTnEeV4zPhpX/aQn1aefPcEFbU3Odjfifx5DkN6Ztg9pkAEDdkC2PitvZZkS7JuTc8zOvwgrztk21WmhdjVbUHd0w/FBExA0zJWhsq3rvxsLs2kAtIJJE5DPdkpG2PqmmQYcDk4RE+sNdFY1rzWxtJAe04xOLCRoDByJyyC5ry96wJo9yx4xVWlzJYWiBJdLhI1n4mAm2ntcd1iaGl0Rg3gnfPADcrKGzaZt3Pe0ycRJdAcDpInJuXwWQ1glocZaDO50jKc9CvG1prp6xESHt7prg1jaecZuO8uAnLQRnC3Le3GRO6ekIqjQp54aYptAyEZnmSsfa/aCnSGEGXbmiD4rM9+PLUNG+2kyg01HQMiGtJyA4nmVh9kQ+4rPq4cjk3oFyhq1byqMc4Ro0fmZ5r1PspYNpMENLTG8z58Fu1eManyzvfhQ9jqdSTAmWnoQp7YoY6EkwWiZPL7/AFQnaS6aHFwPs5+RWLtXa8tFMGGiMvCT1zVxV59M3tx7UNOX0UHFUirOUqJPNfaiNRp8yZ2lUiFQYB55qRPPwVVQ8FUVVd+SGz04/mqJc7xPBV1DuifzJBQaZ4fNJSLjwSRXr070+MqLVKUZSAKkVEP8ksSB9ExnikolB1wMspnixnyCihtjV8dADfTJaehzB/OCJWZQxUKgUyVW8qKyr6W5xI4LHqX1M5E4Twdl8dF0ddsrm9tbLaRimPqvO3TVe+lFfPMZ9M1gbUeNPzxRdLZOEhxz3zoB4akqqvs9x3GN33XDl9RH8XdjwT/JiCzaXbyYzOXwRb7UM1155eSPp2b27h+dfuqLtznswPEtmRlmDuPzXPzme9vfhEIXFs8MDyGnTdkRwy5KgXhBa1ow56BugGuZPL4I6q6aIptmcgS7d4D5oSkyqCIZiLTIMtzyAAdK1y92eI2ns5z2PkAuIIHqhrWgzMbzkSPHzEr23owpuFQuMhzqRyb6oPHOcvkrxXuhnDKZjUhuk6ZSoW1El4fU/ikDhhaIGRJORWZtvpri0ds7UaKJYGuOL9RBLYImSdN6z7Z/d0mvqvhgG8AF0ZADkf8ApT2zeNIa+q5rWM/TrijjpJ5BcZtXaNS6q4oMDJreA+63+/8AqE/bDU7Q9sy4GnRED3jl5Df4rnNmU3vfLgXGZOpn7rZpdmTULcRyyxAAz4ZRK7DZGzqNEeoCOMtxOPKVqclKV1WO5Ipae7eENj7IMB+VPCNCBnvzGviugfcsYzHJJ0n3isqpdQ4YhkTBbIbkBM57gM1i7Y7R94e5oNknpAA8/Nc/GbS3MxEM/tNtLPu26udJzmBPT8zWKbyTqgb+qWveSZcSR5ZEoRlZfV9Pi4xt8/Pk3OnS0q8xmURAdrqsO2qFaNFy63MMqAIZ4M8fzJWHqqXFFKpP4FQAdSrsZO9VwdYCCnEeISVkDknRXq8pSqjyTgHj8kZXlyRKoJKefBBbiTFxTEwq31Agns3a/o9UF3sO9V44Dj4a+a7IkagyDmDuIOhXmO1jkVd2T7XijFvXP8OfUef0E7j+35KTCPRXOVT3KLqggEEEHQjMHooFyyoHa9+KLMUSTouQu9tVS7EASeAz+AXU7ft8dEmJLZdHERn9/BcDebcdbsZgphwMy4mCCCd8Hkvk+rnJbLx30+j6WKxTeu0qm3r2Z9GeW7nbz4Rl5qNbtNdNI7y0qccoPyQdP/yE5ph9MtG4tId5ggIql2/tjEmOoI+ixOK0fx/P+3t8SPdF3bWlHr0qgPDCVS7thax7NSf6UbU7TWdUQ7A4dWoC5t7GrmHYOmYU1WPMT/3+F37Sg/thajSm8+H3T/53tx7LX9ImPFSpbFsRJNQO4bjKHfsWgT6roHFa4459/uzyt9Fd92zls0mNPNxiPAZrIf2huaoH8QNH7R9XSVuDs3RJzg+Sn/li2BHrYRvAIg9QtV+DWPH37J5zLnaVCpWcIDnn3idPErsti7BwgF0NyzkSUTQr2lEZO0QN92vpj1KRDjwjF8Bms2ta/UQ1Gq9y6HvqVIZaDeVye2e1Tu8HduJgECBJcTwHDqqqlpeXRmO7ad5kSD+2c/FbGy9i0bYYiS6pvJzz8VjVa927+i7tbqHNVW3lYTUd3TCf1RjcfKVtUrWlZWz6odicRIO9xOQCu2pt6lTbL4edwgGTyC4Tbm2X3DpOTQZa3hzPErpw0tl11qrxzXrjiY3uWdVqlxxHMqVASVSUZZBfU1p8xo2zAEdTBQ1BqKJ06qiw8oT4DpCdpG9IuRUSyM4VGI6oh4nyVDgOPggbXd8ElIZb0kNvUikq2qwHJESA5JwEzXJ0CcoloTlMCgz9pUclxO1aeZXfXei5XatugC7O9sq1oQx38Sj7h1b/AEn6L0nY3aC3uW4qVQTvYcnDlC8avLcyssvdTdiYS1w0IMFSY2Pol9eNy887SWwY9zSAKTpI3RPDmOHBYGx//I9xThtYCq0ZTo5dRadrLG5GEv7sn9L9Oi5s2DnH9PfDl4S842lYuEhpBHXVYxtX+6V6ptPsgyr61Fzf9DhH9q5XaHZ6vT1YTrmJb8NErypGm7WreXJOoEahRwLUq0HDUvHUSqO7Pv8AyXpF2JpAdmPc4joSr6dWtue/zKsZauOjvkrRstzsg7zKzNq/NYrJqV1XGtYjxCMYyrUGVyPF8fIKVp2eZ+uo3wWzbbEsRAcX1OTdT5BeF744nr8PatbfP8oWOwaJjvqzXT/7B95W3ZVbG3/lAF37Gl5nrn8kM6vZ27fUtWNy1qEYj4OMlZlx213U2AD9oDR914Wpkv1ETr7PSL0r5mGzf9pajf5dBzT7z/VPWMz8lze0O0NcyH1BJ3N18SZhZN7tirUJkwDw+6BXRi9HEd2h4ZPVTPVVleqXHE4yVWSouKgu2I05Jna0BaNoyEFbtJWpQZpKAumFewEa71BjQr2t8vmgtaBE+fBVVGf9J54KeNVVQYQFWWoglVubwQVHqknx/kJKmnpsqTVEFTYiEMvz7qQKtwCFS0QoHUHE7tFMpigqfTkLNvLYFa0ql9OUHFbRtFzl3a6r0W/tAeK5y9ss9IQcPWoQh3BdNeWQ35LJubEhAJb3tWn7FR7ejjHloti17a3rMu9xD9wlYb6ZG5QhEdX/AJ7qn26FF/UAfRI9r6R9qypHyXKKJU4wvKXWf5qt91jS8gqqvathkNs6A5wJ+S5kNUsKnGPY5WbB7R1P006LOjJPxKHr7auHjOq4Dg31B/thZ8JwFYiI8G5nynrmdeOqWFRlKVRKUzimlIIFiTtT4VfRZmgJtmb1o0gN3/SHo0xuRdFuagtYyVNrMvzVRI4J2uVWD4QEsR3lIZqT2g5fngioOqjgfPylQL0zmQnBjVBWXpKeSSo9KB/N6tZl1VFMq8FRhMFRSLlDGgtBTlwhUd4mDpQXzKZ4CiBlIUXPRVdVsoC5s53LRaeaZ4lBzN3ZcAsu4seS7CrS1Qla0lBw9ew5ICts3l5Ltbi15LOq0Qi6ce7Z5UDZOXT+jZeJ+Kh6LyRNOZ9FdwTi0cuj9EzUhbZaIacybRyRtyum9F5KqpbIOd7opdwVuPs4zCXoqGmH3JVgoFbPofJP6OIQZtO2yRVC3R1KhnCv7uEFFKkiG0vz6KTaatACAd1PwUAwIktVDxw4IItdnAScwqslLvju0RVgbkqXsUm1PqoPqCeAQVkHkkmDxx+adUek0zHVX4pSSSWClM1+5JJRTZKTQkkineSFUameQ/NUkkRLGkXp0kVEPUKhjXRJJAHXpSgnWUykkih3WwBP5p+BRfbDJJJAjaBPTtQkkimfahC1Lff4JJKCp1EKHcJJKixtFL0YbvumSRJRLU+FJJCDlhgyqcykkiHcTpylCvfwTJIKxMSovbnqkkiySpckkiKy88vJJJJB/9k=" alt="Chai Paratha">
+                <div class="menu-item-content">
+                    <div class="menu-item-title">
+                        <h3>Breakfast Deal 0</h3>
+                        <span class="price">Rs. 199</span>
+                    </div>
+                    <p>Chai Paratha - A perfect combination of traditional tea with flavorful paratha</p>
+                    <div class="menu-item-buttons">
+                        <a href="https://wa.me/1234567890" class="btn btn-whatsapp">Chat on WhatsApp</a>
+                        <a href="#" class="btn btn-order">Order Now</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="menu-item" data-category="breakfast-deals">
+                <img src="data:image/jpeg;base64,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" alt="Paratha, chanay & chai">
+                <div class="menu-item-content">
+                    <div class="menu-item-title">
+                        <h3>Breakfast Deal 1</h3>
+                        <span class="price">Rs. 350</span>
+                    </div>
+                    <p>Paratha, chanay & chai - Flaky paratha served with spicy chickpeas and traditional tea</p>
+                    <div class="menu-item-buttons">
+                        <a href="https://wa.me/1234567890" class="btn btn-whatsapp">Chat on WhatsApp</a>
+                        <a href="#" class="btn btn-order">Order Now</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="menu-item" data-category="breakfast-deals">
+                <img src="https://www.google.com/imgres?q=Paratha%2C%20anda%20fry%20%26%20chai&imgurl=https%3A%2F%2Fimg-global.cpcdn.com%2Frecipes%2Fb58c5059dbec0400%2F680x781cq80%2Fdesi-nashta-parathaandhachai-recipe-main-photo.jpg&imgrefurl=https%3A%2F%2Fcookpad.com%2Feng%2Frecipes%2F14445708&docid=4mPkpvjGpY1ajM&tbnid=0wka9UPTgRoKNM&vet=12ahUKEwiwsf73roWRAxWNWEEAHeMPNwoQM3oECBoQAA..i&w=680&h=781&hcb=2&ved=2ahUKEwiwsf73roWRAxWNWEEAHeMPNwoQM3oECBoQAA" alt="Paratha, anda fry & chai">
+                <div class="menu-item-content">
+                    <div class="menu-item-title">
+                        <h3>Breakfast Deal 2</h3>
+                        <span class="price">Rs. 350</span>
+                    </div>
+                    <p>Paratha, anda fry & chai - Crispy paratha with fried eggs and hot tea</p>
+                    <div class="menu-item-buttons">
+                        <a href="https://wa.me/1234567890" class="btn btn-whatsapp">Chat on WhatsApp</a>
+                        <a href="#" class="btn btn-order">Order Now</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="menu-item" data-category="breakfast-deals">
+                <img src="https://www.google.com/imgres?q=Paratha%2C%20omelette%20%26%20chai&imgurl=https%3A%2F%2Flookaside.instagram.com%2Fseo%2Fgoogle_widget%2Fcrawler%2F%3Fmedia_id%3D3121860475367975353&imgrefurl=https%3A%2F%2Fwww.instagram.com%2Fp%2FCtTE5JdIsEB%2F&docid=UN8P37ICCbnluM&tbnid=tCBQopipv-TCzM&vet=12ahUKEwiet-KDr4WRAxXfXEEAHW6aE8QQM3oECB0QAA..i&w=1080&h=1274&hcb=2&ved=2ahUKEwiet-KDr4WRAxXfXEEAHW6aE8QQM3oECB0QAA" alt="Paratha, omelette & chai">
+                <div class="menu-item-content">
+                    <div class="menu-item-title">
+                        <h3>Breakfast Deal 3 <span class="popular-badge">#2 Most Liked</span></h3>
+                        <span class="price">Rs. 350</span>
+                    </div>
+                    <p>Paratha, omelette & chai - Flaky paratha with fluffy omelette and traditional tea</p>
+                    <div class="menu-item-buttons">
+                        <a href="https://wa.me/1234567890" class="btn btn-whatsapp">Chat on WhatsApp</a>
+                        <a href="#" class="btn btn-order">Order Now</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="menu-item" data-category="breakfast-deals">
+                <img src="https://www.google.com/imgres?q=Roghni%20naan%2C%20chanay%20%26%20chai&imgurl=https%3A%2F%2Fimages.deliveryhero.io%2Fimage%2Ffd-pk%2FLH%2Fo4wx-listing.jpg&imgrefurl=https%3A%2F%2Fwww.foodpanda.pk%2Frestaurant%2Fo4wx%2Fgoga-naqibia-murgh-channay-pia-road&docid=iCJeojMMXO64YM&tbnid=6yuBu9TvbwPQfM&vet=12ahUKEwimorqPr4WRAxWdT0EAHSpMNpcQM3oECCAQAA..i&w=1439&h=1053&hcb=2&ved=2ahUKEwimorqPr4WRAxWdT0EAHSpMNpcQM3oECCAQAA" alt="Roghni naan, chanay & chai">
+                <div class="menu-item-content">
+                    <div class="menu-item-title">
+                        <h3>Breakfast Deal 4</h3>
+                        <span class="price">Rs. 350</span>
+                    </div>
+                    <p>Roghni naan, chanay & chai - Buttery naan with spicy chickpeas and tea</p>
+                    <div class="menu-item-buttons">
+                        <a href="https://wa.me/1234567890" class="btn btn-whatsapp">Chat on WhatsApp</a>
+                        <a href="#" class="btn btn-order">Order Now</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="menu-item" data-category="breakfast-deals">
+                <img src="https://www.google.com/imgres?q=2%20Naan%2C%20chanay%20%26%20chai&imgurl=https%3A%2F%2Flookaside.fbsbx.com%2Flookaside%2Fcrawler%2Fmedia%2F%3Fmedia_id%3D130409806094661&imgrefurl=https%3A%2F%2Fwww.facebook.com%2Fgroups%2Flahorefoodposting%2Fposts%2F691047198942540%2F&docid=NrC1szOVpk8X2M&tbnid=ACconSLsXqxV-M&vet=12ahUKEwivveObr4WRAxV5U0EAHTeFE8oQM3oECBkQAA..i&w=554&h=554&hcb=2&ved=2ahUKEwivveObr4WRAxV5U0EAHTeFE8oQM3oECBkQAA" alt="2 Naan, chanay & chai">
+                <div class="menu-item-content">
+                    <div class="menu-item-title">
+                        <h3>Breakfast Deal 5</h3>
+                        <span class="price">Rs. 250</span>
+                    </div>
+                    <p>2 Naan, chanay & chai - Two soft naans with spicy chickpeas and tea</p>
+                    <div class="menu-item-buttons">
+                        <a href="https://wa.me/1234567890" class="btn btn-whatsapp">Chat on WhatsApp</a>
+                        <a href="#" class="btn btn-order">Order Now</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="menu-item" data-category="breakfast-deals">
+                <img src="https://www.google.com/imgres?q=2%20Paratha%2C%20chanay%20%26%202%20chai&imgurl=https%3A%2F%2Flookaside.instagram.com%2Fseo%2Fgoogle_widget%2Fcrawler%2F%3Fmedia_id%3D2758722706918562519&imgrefurl=https%3A%2F%2Fwww.instagram.com%2Fp%2FCZI86-Dr1rX%2F&docid=4xzIAuud65EqEM&tbnid=5ibSrbu9QYXPsM&vet=12ahUKEwiu_YWkr4WRAxU-WUEAHYEhLZ4QM3oECBoQAA..i&w=1440&h=1800&hcb=2&ved=2ahUKEwiu_YWkr4WRAxU-WUEAHYEhLZ4QM3oECBoQAA" alt="2 Paratha, chanay & 2 chai">
+                <div class="menu-item-content">
+                    <div class="menu-item-title">
+                        <h3>Breakfast Deal 6</h3>
+                        <span class="price">Rs. 450</span>
+                    </div>
+                    <p>2 Paratha, chanay & 2 chai - Two parathas with chickpeas and two teas</p>
+                    <div class="menu-item-buttons">
+                        <a href="https://wa.me/1234567890" class="btn btn-whatsapp">Chat on WhatsApp</a>
+                        <a href="#" class="btn btn-order">Order Now</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="menu-item" data-category="breakfast-deals">
+                <img src="https://www.google.com/imgres?q=Aloo%20paratha%2C%20raita%20%26%20lassi&imgurl=https%3A%2F%2Fsimpleindianmeals.com%2Fwp-content%2Fuploads%2F2018%2F11%2FAloo-ka-paratha.jpg&imgrefurl=https%3A%2F%2Fsimpleindianmeals.com%2Faloo-paratha-recipe%2F&docid=8iEMC0zrJIaXRM&tbnid=mWYNv3CP-PsdrM&vet=12ahUKEwjsttaur4WRAxW4V0EAHbAUMnsQM3oECBkQAA..i&w=1200&h=1200&hcb=2&ved=2ahUKEwjsttaur4WRAxW4V0EAHbAUMnsQM3oECBkQAA" alt="Aloo paratha, raita & lassi">
+                <div class="menu-item-content">
+                    <div class="menu-item-title">
+                        <h3>Breakfast Deal 7</h3>
+                        <span class="price">Rs. 400</span>
+                    </div>
+                    <p>Aloo paratha, raita & lassi - Potato-stuffed paratha with yogurt dip and traditional lassi</p>
+                    <div class="menu-item-buttons">
+                        <a href="https://wa.me/1234567890" class="btn btn-whatsapp">Chat on WhatsApp</a>
+                        <a href="#" class="btn btn-order">Order Now</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="menu-item" data-category="breakfast-deals">
+                <img src="https://www.google.com/imgres?q=2%20Aloo%20paratha%2C%202%20chai%20%26%20raita&imgurl=https%3A%2F%2Flookaside.fbsbx.com%2Flookaside%2Fcrawler%2Fmedia%2F%3Fmedia_id%3D7488313261255707&imgrefurl=https%3A%2F%2Fwww.facebook.com%2Fgroups%2Fchefatlarge%2Fposts%2F7631950923560150%2F&docid=0jPmXsiY6xoW7M&tbnid=p6SDF3oU1tCJdM&vet=12ahUKEwjshZe6r4WRAxXcTkEAHTiQCZ0QM3oECBcQAA..i&w=1536&h=2048&hcb=2&ved=2ahUKEwjshZe6r4WRAxXcTkEAHTiQCZ0QM3oECBcQAA" alt="2 Aloo paratha, 2 chai & raita">
+                <div class="menu-item-content">
+                    <div class="menu-item-title">
+                        <h3>Breakfast Deal 9</h3>
+                        <span class="price">Rs. 590</span>
+                    </div>
+                    <p>2 Aloo paratha, 2 chai & raita - Two potato parathas with two teas and yogurt dip</p>
+                    <div class="menu-item-buttons">
+                        <a href="https://wa.me/1234567890" class="btn btn-whatsapp">Chat on WhatsApp</a>
+                        <a href="#" class="btn btn-order">Order Now</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="menu-item" data-category="breakfast-deals">
+                <img src="https://www.google.com/imgres?q=2%20Aloo%20Paratha%202%20Chai&imgurl=https%3A%2F%2Ffoodtrails25.com%2Fwp-content%2Fuploads%2F2019%2F07%2Fimg_3245_ezy-watermark_15-07-2019_03-31-42pm.jpg&imgrefurl=https%3A%2F%2Ffoodtrails25.com%2Faloo-parantha%2F&docid=6y13XrhUp3GCVM&tbnid=M3q2OP4dphzcQM&vet=12ahUKEwihz_3Er4WRAxXwSUEAHXqED38QM3oECCAQAA..i&w=1600&h=1244&hcb=2&ved=2ahUKEwihz_3Er4WRAxXwSUEAHXqED38QM3oECCAQAA" alt="2 Aloo Paratha 2 Chai">
+                <div class="menu-item-content">
+                    <div class="menu-item-title">
+                        <h3>Breakfast Deal 10</h3>
+                        <span class="price">Rs. 550</span>
+                    </div>
+                    <p>2 Aloo Paratha 2 Chai - Two potato parathas with two teas</p>
+                    <div class="menu-item-buttons">
+                        <a href="https://wa.me/1234567890" class="btn btn-whatsapp">Chat on WhatsApp</a>
+                        <a href="#" class="btn btn-order">Order Now</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="menu-item" data-category="breakfast-deals">
+                <img src="https://www.google.com/imgres?q=5%20Paratha%205%20chai%20%26%202%20plate%20channa&imgurl=https%3A%2F%2Flookaside.instagram.com%2Fseo%2Fgoogle_widget%2Fcrawler%2F%3Fmedia_id%3D3183169753476381464&imgrefurl=https%3A%2F%2Fwww.instagram.com%2Fp%2FCws5AgHuniT%2F&docid=ntC0sHG90aCLfM&tbnid=mByjnMETH4nkGM&vet=12ahUKEwi3t5nWr4WRAxXAVkEAHaj3IV0QM3oECBcQAA..i&w=1440&h=1440&hcb=2&ved=2ahUKEwi3t5nWr4WRAxXAVkEAHaj3IV0QM3oECBcQAA" alt="5 Paratha 5 chai & 2 plate channa">
+                <div class="menu-item-content">
+                    <div class="menu-item-title">
+                        <h3>Breakfast Deal 11</h3>
+                        <span class="price">Rs. 1,450</span>
+                    </div>
+                    <p>5 Paratha 5 chai & 2 plate channa - Family pack with five parathas, five teas and two plates of chickpeas</p>
+                    <div class="menu-item-buttons">
+                        <a href="https://wa.me/1234567890" class="btn btn-whatsapp">Chat on WhatsApp</a>
+                        <a href="#" class="btn btn-order">Order Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+          <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-about">
+                    <div class="footer-logo">
+                        <i class="fas fa-mug-hot"></i>
+                        Desi Beats Cafe
+                    </div>
+                    <p>Your neighborhood café serving quality coffee, delicious food, and warm hospitality since 2010.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                       
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h3 style="color: white;">Quick Links</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#menu">Menu</a></li>
+                        <li><a href="#gallery">Gallery</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-newsletter">
+                    <h3 style="color:white ;">Newsletter</h3>
+                    <p>Subscribe to our newsletter for updates and special offers.</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Your email address" required>
+                        <button type="submit"><i class="fas fa-paper-plane"></i></button>
+                    </form>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 Desi Beats Café. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+  <script>
+       // Mobile Menu Toggle
+const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+const navMenu = document.getElementById('nav-menu');
+
+if (mobileMenuBtn && navMenu) {
+    mobileMenuBtn.addEventListener('click', () => {
+        navMenu.classList.toggle('active');
+    });
+}
+
+
+
+// Form Submission
+const contactForm = document.getElementById('contactForm');
+
+if (contactForm) {
+    contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        alert('Thank you for your message! We will get back to you soon.');
+        contactForm.reset();
+    });
+}
+
+// Newsletter Form Submission
+const newsletterForm = document.querySelector('.newsletter-form');
+
+if (newsletterForm) {
+    newsletterForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        alert('Thank you for subscribing to our newsletter!');
+        newsletterForm.reset();
+    });
+}
+
+// Smooth Scrolling for Navigation Links
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        
+        const targetId = this.getAttribute('href');
+        if(targetId === '#') return;
+        
+        const targetElement = document.querySelector(targetId);
+        if(targetElement) {
+            window.scrollTo({
+                top: targetElement.offsetTop - 80,
+                behavior: 'smooth'
+            });
+            
+            // Close mobile menu if open
+            if (navMenu) {
+                navMenu.classList.remove('active');
+            }
+        }
+    });
+});
+
+// Go to Top Button
+const goTopBtn = document.getElementById("goTopBtn");
+
+if (goTopBtn) {
+    // Hide it immediately when DOM is ready
+    document.addEventListener("DOMContentLoaded", () => {
+        goTopBtn.style.display = "none";
+    });
+
+    window.addEventListener("scroll", () => {
+        goTopBtn.style.display = window.scrollY > 400 ? "flex" : "none";
+    });
+
+    goTopBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+}
+  
+    </script>
+</body>
+</html>
